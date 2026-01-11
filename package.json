@@ -1,0 +1,31 @@
+{
+  "name": "@kpg/view-image-mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "View Image MCP stdio server that provides image viewing and format conversion for AI agents",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "node -r ts-node/register ./src/index.ts",
+    "test": "mocha",
+    "test:unit": "mocha --config .mocharc.json \"test/unit/**/*.test.ts\"",
+    "test:integration": "mocha --config .mocharc.json \"test/integration/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.2",
+    "sharp": "^0.34.5",
+    "zod": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.10.5",
+    "@types/sinon": "^21.0.0",
+    "chai": "^4.3.10",
+    "mocha": "^10.2.0",
+    "sinon": "^21.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

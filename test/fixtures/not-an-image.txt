@@ -1,0 +1,2 @@
+This is a text file, not an image.
+Used for testing error handling when attempting to load non-image files.
