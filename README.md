@@ -107,39 +107,44 @@ To run and test the MCP server from VS Code (using an MCP extension that reads `
 
 Example `.vscode/mcp.json` (adapt paths/commands to your environment):
 
+Windows (use the project `run.cmd`):
+
 ```json
-"view-image": {
-			"command": "node",
-			"args": [
-				"-r",
-				"ts-node/register",
-				"tools/view-image/src/index.ts"
-			],
-			"env": {
-				"TS_NODE_PROJECT": "tools/view-image/tsconfig.json"
-			}
-		}
+{
+  "servers": {
+    "view-image": {
+      "type": "stdio",
+      "command": "C:\\FULL\\PATH\\TO\\REPO\\run.cmd"
+    }
+  }
+}
 ```
 
-Notes and tips:
+macOS / Linux (use `run.sh`):
 
-- For development prefer `npm run dev` (runs `ts-node`), or use `npm run build` + `npm run start` for a production build.
-- On Windows you can point `command` to `run.cmd` or use `npm` with the appropriate script.
-- After saving `.vscode/mcp.json`, start the configured server from the MCP extension or the terminal; the extension should detect the `view_image` tool and use the provided schema for validation and IntelliSense.
-- You can also add tasks or launch configurations in `.vscode/tasks.json` / `.vscode/launch.json` to build, run tests, or attach a debugger while the MCP server runs.
+```json
+{
+  "servers": {
+    "view-image": {
+      "type": "stdio",
+      "command": "/full/path/to/repo/run.sh"
+    }
+  }
+}
+```
 
 ## Build
 
 ```bash
-npm --prefix tools/view-image install
-npm --prefix tools/view-image run build
-npm --prefix tools/view-image run start
+npm install
+npm run build
+npm run start
 ```
 
 ## Testing
 
 ```bash
-npm --prefix tools/view-image run test           # All tests
-npm --prefix tools/view-image run test:unit      # Unit tests only
-npm --prefix tools/view-image run test:integration  # Integration tests only
+npm run test           # All tests
+npm run test:unit      # Unit tests only
+npm run test:integration  # Integration tests only
 ```
